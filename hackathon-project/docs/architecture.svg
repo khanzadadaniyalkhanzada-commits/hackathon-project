@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <linearGradient id="ai" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd0e1"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#9aa5b1"/>
+    </marker>
+    <style>
+      .box{rx:12;ry:12;stroke:#2a3140;stroke-width:1.5}
+      .lbl{fill:#e6edf3;font-size:15px;font-weight:600}
+      .sub{fill:#9aa5b1;font-size:11.5px}
+      .layer{fill:#7c8598;font-size:12px;font-weight:700;letter-spacing:1px}
+      .edge{stroke:#9aa5b1;stroke-width:1.6;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <rect width="900" height="620" fill="#0d1117"/>
+  <text x="450" y="38" text-anchor="middle" fill="#e6edf3" font-size="22" font-weight="800">AI Smart Civic Services — System Architecture</text>
+  <text x="450" y="60" text-anchor="middle" class="sub" font-size="13">Batch 5 (OOP) · Python · Flask · scikit-learn · SQLite</text>
+
+  <!-- UI layer -->
+  <text x="60" y="100" class="layer">PRESENTATION</text>
+  <rect x="60" y="110" width="360" height="64" class="box" fill="#1c2333"/>
+  <text x="80" y="140" class="lbl">🖥️ Citizen UI</text>
+  <text x="80" y="160" class="sub">index.html — submit complaint</text>
+  <rect x="480" y="110" width="360" height="64" class="box" fill="#1c2333"/>
+  <text x="500" y="140" class="lbl">📊 Admin Dashboard</text>
+  <text x="500" y="160" class="sub">admin.html — manage, filter, analytics</text>
+
+  <!-- API layer -->
+  <text x="60" y="216" class="layer">WEB / API  (app.py — thin layer)</text>
+  <rect x="60" y="226" width="780" height="52" class="box" fill="#161b22"/>
+  <text x="450" y="257" text-anchor="middle" class="lbl">Flask REST API  ·  /api/complaints · /api/stats · /api/ai-info</text>
+
+  <!-- Business layer -->
+  <text x="60" y="320" class="layer">BUSINESS LOGIC (OOP)</text>
+  <rect x="60" y="330" width="780" height="60" class="box" fill="#1c2333"/>
+  <text x="450" y="356" text-anchor="middle" class="lbl">ComplaintManager — orchestrates the workflow</text>
+  <text x="450" y="376" text-anchor="middle" class="sub">build Complaint → run AI → apply result → persist</text>
+
+  <!-- Core services -->
+  <text x="60" y="432" class="layer">CORE SERVICES &amp; ENTITIES</text>
+
+  <rect x="60" y="442" width="245" height="90" class="box" fill="url(#ai)"/>
+  <text x="80" y="472" class="lbl" fill="#0d1117">🤖 AIAnalyzer</text>
+  <text x="80" y="493" class="sub" fill="#0d1117">TF-IDF + LogisticRegression</text>
+  <text x="80" y="510" class="sub" fill="#0d1117">→ category · priority · summary</text>
+  <text x="80" y="525" class="sub" fill="#0d1117">→ confidence · department</text>
+
+  <rect x="327" y="442" width="245" height="90" class="box" fill="#1c2333"/>
+  <text x="347" y="472" class="lbl">🧩 Domain Entities</text>
+  <text x="347" y="493" class="sub">Complaint · Citizen</text>
+  <text x="347" y="510" class="sub">Department · Person (base)</text>
+  <text x="347" y="525" class="sub">encapsulation · inheritance</text>
+
+  <rect x="594" y="442" width="246" height="90" class="box" fill="#1c2333"/>
+  <text x="614" y="472" class="lbl">📈 StatisticsService</text>
+  <text x="614" y="493" class="sub">counts · frequency dist.</text>
+  <text x="614" y="510" class="sub">priority/status breakdown</text>
+  <text x="614" y="525" class="sub">resolution rate</text>
+
+  <!-- Data layer -->
+  <text x="60" y="574" class="layer">PERSISTENCE</text>
+  <rect x="60" y="560" width="780" height="46" class="box" fill="#161b22" y="560"/>
+  <text x="450" y="588" text-anchor="middle" class="lbl">🗄️ DatabaseManager  →  SQLite (civic.db)</text>
+
+  <!-- edges -->
+  <path class="edge" d="M240,174 L240,224"/>
+  <path class="edge" d="M660,174 L660,224"/>
+  <path class="edge" d="M450,278 L450,328"/>
+  <path class="edge" d="M300,390 L200,440"/>
+  <path class="edge" d="M450,390 L450,440"/>
+  <path class="edge" d="M600,390 L700,440"/>
+  <path class="edge" d="M182,532 L300,558"/>
+  <path class="edge" d="M700,532 L600,558"/>
+</svg>

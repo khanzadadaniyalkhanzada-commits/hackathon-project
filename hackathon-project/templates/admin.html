@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard · AI Smart Civic Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- animated background orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="brand" aria-label="Smart Civic Services — home">
+            <span class="logo-mark">
+                <svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#7c5cff"/>
+                            <stop offset="1" stop-color="#4dd0e1"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#logoGrad)"/>
+                    <g fill="#ffffff">
+                        <rect x="9" y="20" width="6" height="11" rx="1.2"/>
+                        <rect x="16.5" y="14" width="6" height="17" rx="1.2"/>
+                        <rect x="24" y="23" width="6" height="8" rx="1.2"/>
+                    </g>
+                    <path d="M30 6 L31.5 9.3 L34.8 10.8 L31.5 12.3 L30 15.6 L28.5 12.3 L25.2 10.8 L28.5 9.3 Z" fill="#ffffff"/>
+                </svg>
+            </span>
+            <span class="logo-word">
+                <span class="logo-line1"><b class="grad">Smart</b> Civic</span>
+                <span class="logo-line2">SERVICES</span>
+            </span>
+        </a>
+        <div class="nav-links">
+            <a href="/">Report a Problem</a>
+            <a href="/admin" class="active">Admin Dashboard</a>
+            <a href="/about">About Us</a>
+        </div>
+    </nav>
+
+    <main class="container wide">
+        <!-- Header -->
+        <header class="admin-header reveal">
+            <div>
+                <div class="hero-badge">🛠️ Service Team Console</div>
+                <h1 class="admin-title">Civic Operations Dashboard</h1>
+                <p class="admin-sub">Live view of every complaint — AI-classified, prioritized and routed to the right department.</p>
+            </div>
+            <div class="live-pill"><span class="live-dot"></span> Live</div>
+        </header>
+
+        <!-- KPI cards -->
+        <section class="kpi-row reveal">
+            <div class="kpi"><div class="kpi-icon">📋</div><div class="kpi-value" id="kpiTotal">0</div><div class="kpi-label">Total Complaints</div></div>
+            <div class="kpi"><div class="kpi-icon">⚠️</div><div class="kpi-value warn" id="kpiUrgent">0</div><div class="kpi-label">Urgent &amp; Open</div></div>
+            <div class="kpi"><div class="kpi-icon">✅</div><div class="kpi-value good" id="kpiResolved">0%</div><div class="kpi-label">Resolution Rate</div></div>
+            <div class="kpi"><div class="kpi-icon">🏷️</div><div class="kpi-value" id="kpiCommon">—</div><div class="kpi-label">Top Category</div></div>
+            <div class="kpi"><div class="kpi-icon">🎯</div><div class="kpi-value" id="kpiConf">0</div><div class="kpi-label">Avg AI Confidence</div></div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts reveal">
+            <div class="card chart-card">
+                <h3>Complaints by Category</h3>
+                <div class="bars" id="catChart"></div>
+            </div>
+            <div class="card chart-card">
+                <h3>Priority Distribution</h3>
+                <div class="bars" id="priChart"></div>
+            </div>
+            <div class="card chart-card">
+                <h3>Status Breakdown</h3>
+                <div class="bars" id="statChart"></div>
+            </div>
+        </section>
+
+        <!-- Recent activity (NotificationManager) -->
+        <section class="card activity-card reveal">
+            <h3>🔔 Recent Activity</h3>
+            <div id="activityFeed" class="activity-feed">
+                <p class="muted">Loading…</p>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <section class="card filter-card reveal">
+            <div class="filters">
+                <input type="text" id="fSearch" placeholder="🔍 Search text / location / ID">
+                <select id="fCategory">
+                    <option value="All">All Categories</option>
+                    <option>Road</option><option>Water</option><option>Waste</option>
+                    <option>Electricity</option><option>Drainage</option>
+                    <option>Safety</option><option>Other</option>
+                </select>
+                <select id="fPriority">
+                    <option value="All">All Priorities</option>
+                    <option>Critical</option><option>High</option>
+                    <option>Medium</option><option>Low</option>
+                </select>
+                <select id="fStatus">
+                    <option value="All">All Statuses</option>
+                    <option>Open</option><option>Assigned</option>
+                    <option>In Progress</option><option>Resolved</option>
+                </select>
+                <button onclick="loadComplaints()">Apply</button>
+            </div>
+        </section>
+
+        <!-- Complaints table -->
+        <section class="card reveal">
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Photo</th><th>Description</th><th>Category</th>
+                            <th>Priority</th><th>Department</th><th>Location</th>
+                            <th>Date</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintTable">
+                        <tr><td colspan="9" class="muted">Loading…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        AI Smart Civic Services • Batch-5 (OOP) Hackathon Project
+    </footer>
+
+    <!-- Civic Assistant chat widget -->
+    <div id="chatFab" class="chat-fab" title="Ask the Civic Assistant">💬</div>
+    <div id="chatPanel" class="chat-panel hidden">
+        <div class="chat-header">
+            <span>🤖 Civic Assistant</span>
+            <span class="chat-close" id="chatClose">&times;</span>
+        </div>
+        <div class="chat-body" id="chatBody"></div>
+        <div class="chat-input">
+            <input type="text" id="chatText" placeholder="Ask about complaints…" autocomplete="off">
+            <button id="chatSend">➤</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+    <script src="{{ url_for('static', filename='reveal.js') }}"></script>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Civic Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- animated background orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="brand" aria-label="Smart Civic Services — home">
+            <span class="logo-mark">
+                <svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#7c5cff"/>
+                            <stop offset="1" stop-color="#4dd0e1"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#logoGrad)"/>
+                    <g fill="#ffffff">
+                        <rect x="9" y="20" width="6" height="11" rx="1.2"/>
+                        <rect x="16.5" y="14" width="6" height="17" rx="1.2"/>
+                        <rect x="24" y="23" width="6" height="8" rx="1.2"/>
+                    </g>
+                    <path d="M30 6 L31.5 9.3 L34.8 10.8 L31.5 12.3 L30 15.6 L28.5 12.3 L25.2 10.8 L28.5 9.3 Z" fill="#ffffff"/>
+                </svg>
+            </span>
+            <span class="logo-word">
+                <span class="logo-line1"><b class="grad">Smart</b> Civic</span>
+                <span class="logo-line2">SERVICES</span>
+            </span>
+        </a>
+        <div class="nav-links">
+            <a href="/" class="active">Report a Problem</a>
+            <a href="/admin">Admin Dashboard</a>
+            <a href="/about">About Us</a>
+            <span class="nav-auth" id="navAuth">
+                <a href="#" id="openLogin" class="nav-btn">Log In</a>
+                <a href="#" id="openSignup" class="nav-cta">Sign Up</a>
+            </span>
+            <span class="nav-auth hidden" id="navUser">
+                <span class="user-chip">👤 <b id="userName"></b></span>
+                <a href="#" id="logoutBtn" class="nav-btn">Logout</a>
+            </span>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <header class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <div class="hero-badge">⚡ AI-Powered Civic Platform</div>
+                <h1 class="hero-title">
+                    Report a civic problem.<br>
+                    <span class="grad">Let AI handle the rest.</span>
+                </h1>
+                <p class="hero-sub">
+                    Broken streetlight, water leak, overflowing garbage? Describe it in
+                    your own words — our AI instantly understands, prioritizes and routes
+                    it to the right department.
+                </p>
+                <div class="hero-cta">
+                    <a href="#report" class="btn-primary">📝 Report a Problem</a>
+                    <a href="/admin" class="btn-ghost">📊 View Dashboard</a>
+                </div>
+            </div>
+
+            <div class="hero-art">
+                <svg viewBox="0 0 520 400" xmlns="http://www.w3.org/2000/svg" class="hero-svg" role="img" aria-label="Smart city illustration">
+                    <defs>
+                        <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#28304a"/>
+                            <stop offset="1" stop-color="#161b28"/>
+                        </linearGradient>
+                        <linearGradient id="accentG" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#7c5cff"/>
+                            <stop offset="1" stop-color="#4dd0e1"/>
+                        </linearGradient>
+                        <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+                            <stop offset="0" stop-color="#7c5cff" stop-opacity=".85"/>
+                            <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- AI glow + core -->
+                    <circle cx="398" cy="96" r="120" fill="url(#sun)"/>
+                    <ellipse cx="398" cy="96" rx="74" ry="28" fill="none" stroke="#4dd0e1" stroke-opacity=".4" stroke-width="1.5" transform="rotate(-18 398 96)"/>
+                    <circle cx="398" cy="96" r="30" fill="url(#accentG)"/>
+                    <path d="M386 96 l8 8 l16 -18" fill="none" stroke="#0d1117" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="324" cy="84" r="4" fill="#4dd0e1"/>
+
+                    <!-- ground -->
+                    <line x1="24" y1="330" x2="496" y2="330" stroke="#2a3140" stroke-width="2"/>
+
+                    <!-- buildings -->
+                    <g stroke="#323b52" stroke-width="1.5">
+                        <rect x="46"  y="196" width="60" height="134" rx="6" fill="url(#bld)"/>
+                        <rect x="112" y="150" width="52" height="180" rx="6" fill="url(#bld)"/>
+                        <rect x="170" y="178" width="66" height="152" rx="6" fill="url(#bld)"/>
+                        <rect x="244" y="214" width="46" height="116" rx="6" fill="url(#bld)"/>
+                        <rect x="300" y="160" width="60" height="170" rx="6" fill="url(#bld)"/>
+                        <rect x="368" y="200" width="54" height="130" rx="6" fill="url(#bld)"/>
+                        <rect x="430" y="228" width="44" height="102" rx="6" fill="url(#bld)"/>
+                    </g>
+
+                    <!-- antenna -->
+                    <line x1="138" y1="150" x2="138" y2="130" stroke="#4dd0e1" stroke-width="2"/>
+                    <circle cx="138" cy="128" r="3" fill="#4dd0e1"/>
+
+                    <!-- lit windows -->
+                    <g fill="#4dd0e1">
+                        <rect x="60" y="212" width="7" height="7" rx="1.5"/>
+                        <rect x="82" y="212" width="7" height="7" rx="1.5" fill="#7c5cff"/>
+                        <rect x="60" y="236" width="7" height="7" rx="1.5"/>
+                        <rect x="82" y="236" width="7" height="7" rx="1.5"/>
+                        <rect x="60" y="260" width="7" height="7" rx="1.5" fill="#7c5cff"/>
+                        <rect x="126" y="168" width="7" height="7" rx="1.5"/>
+                        <rect x="144" y="168" width="7" height="7" rx="1.5" fill="#7c5cff"/>
+                        <rect x="126" y="192" width="7" height="7" rx="1.5" fill="#7c5cff"/>
+                        <rect x="144" y="192" width="7" height="7" rx="1.5"/>
+                        <rect x="126" y="216" width="7" height="7" rx="1.5"/>
+                        <rect x="144" y="216" width="7" height="7" rx="1.5"/>
+                        <rect x="186" y="196" width="7" height="7" rx="1.5" fill="#7c5cff"/>
+                        <rect x="210" y="196" width="7" height="7" rx="1.5"/>
+                        <rect x="186" y="220" width="7" height="7" rx="1.5"/>
+                        <rect x="210" y="220" width="7" height="7" rx="1.5" fill="#7c5cff"/>
+                        <rect x="316" y="180" width="7" height="7" rx="1.5"/>
+                        <rect x="336" y="180" width="7" height="7" rx="1.5" fill="#7c5cff"/>
+                        <rect x="316" y="204" width="7" height="7" rx="1.5" fill="#7c5cff"/>
+                        <rect x="336" y="204" width="7" height="7" rx="1.5"/>
+                        <rect x="382" y="218" width="7" height="7" rx="1.5"/>
+                        <rect x="402" y="218" width="7" height="7" rx="1.5" fill="#7c5cff"/>
+                    </g>
+
+                    <!-- connectors to AI core -->
+                    <g stroke="#4dd0e1" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="3 4" fill="none">
+                        <path d="M138 150 C 220 60, 320 70, 398 96"/>
+                        <path d="M214 150 C 270 120, 330 110, 398 96"/>
+                    </g>
+
+                    <!-- marker: location pin -->
+                    <g transform="translate(120,96)">
+                        <circle r="16" fill="#1c2333" stroke="#7c5cff" stroke-width="1.5"/>
+                        <path d="M0 -8 C 6 -8, 6 0, 0 8 C -6 0, -6 -8, 0 -8 Z" fill="#7c5cff"/>
+                        <circle cy="-3" r="2.4" fill="#0d1117"/>
+                    </g>
+
+                    <!-- marker: water drop -->
+                    <g transform="translate(214,150)">
+                        <circle r="15" fill="#1c2333" stroke="#4dd0e1" stroke-width="1.5"/>
+                        <path d="M0 -8 C 6 0, 5 7, 0 7 C -5 7, -6 0, 0 -8 Z" fill="#4dd0e1"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hstat"><div class="hstat-num" id="hsTotal">—</div><div class="hstat-label">Complaints Handled</div></div>
+            <div class="hstat"><div class="hstat-num" id="hsResolved">—</div><div class="hstat-label">Resolution Rate</div></div>
+            <div class="hstat"><div class="hstat-num">7</div><div class="hstat-label">Departments</div></div>
+            <div class="hstat"><div class="hstat-num">&lt;1s</div><div class="hstat-label">AI Response</div></div>
+        </div>
+    </header>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section class="steps container reveal">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub">Four simple steps — from sign-up to the right desk.</p>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-icon">🔐</div>
+                <h3>Sign Up / Log In</h3>
+                <p>Create a free account or log in to report and track your complaints.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-icon">✍️</div>
+                <h3>Describe</h3>
+                <p>Type the problem in plain language and add a photo if you have one.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div class="step-icon">🤖</div>
+                <h3>AI Analyzes</h3>
+                <p>AI predicts the category, priority and writes an actionable summary.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <div class="step-icon">🏢</div>
+                <h3>Routed</h3>
+                <p>It's auto-assigned to the correct department and tracked to resolution.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== PROBLEMS WE HANDLE ===================== -->
+    <section class="problems container reveal">
+        <h2 class="section-title">Problems we handle</h2>
+        <p class="section-sub">Whatever the issue, our AI routes it to the right team.</p>
+        <div class="problem-grid">
+            <div class="problem-card"><div class="problem-ico i-elec">💡</div><span>Streetlights</span></div>
+            <div class="problem-card"><div class="problem-ico i-water">💧</div><span>Water Leaks</span></div>
+            <div class="problem-card"><div class="problem-ico i-waste">🗑️</div><span>Garbage</span></div>
+            <div class="problem-card"><div class="problem-ico i-road">🛣️</div><span>Damaged Roads</span></div>
+            <div class="problem-card"><div class="problem-ico i-drain">🌊</div><span>Drainage</span></div>
+            <div class="problem-card"><div class="problem-ico i-safety">🛡️</div><span>Public Safety</span></div>
+        </div>
+    </section>
+
+    <!-- ===================== REPORT FORM + RESULT ===================== -->
+    <main class="container" id="report">
+        <div class="grid">
+            <!-- Complaint form -->
+            <section class="card form-card">
+                <h2>📝 Submit a Complaint</h2>
+
+                <!-- shown when logged OUT -->
+                <div class="login-gate" id="loginGate">
+                    <div class="gate-icon">🔒</div>
+                    <h3>Log in to report a problem</h3>
+                    <p>Please log in or create a free account to submit and track your complaints.</p>
+                    <div class="gate-actions">
+                        <button type="button" class="ghost-sm" id="gateLogin">Log In</button>
+                        <button type="button" id="gateSignup">Sign Up</button>
+                    </div>
+                </div>
+
+                <!-- shown when logged IN -->
+                <div class="auth-welcome hidden" id="authWelcome">
+                    👋 Reporting as <b id="welcomeName"></b>
+                </div>
+
+                <form id="complaintForm" class="hidden">
+                    <label>Describe the problem <span class="req">*</span></label>
+                    <textarea id="description" rows="5"
+                        placeholder="e.g. There is a large water leak near the main road and traffic is becoming difficult."></textarea>
+
+                    <div class="examples" id="examples">
+                        <span class="ex-label">Try:</span>
+                        <button type="button" class="ex-chip">Broken streetlight in our street</button>
+                        <button type="button" class="ex-chip">Overflowing garbage bin at the market</button>
+                        <button type="button" class="ex-chip">Sewage overflowing onto the road, urgent</button>
+                    </div>
+
+                    <label>Location</label>
+                    <input type="text" id="location" placeholder="e.g. Main Road, Block 5">
+
+                    <label>Photo of the problem (optional) 📷</label>
+                    <input type="file" id="image" accept="image/*">
+
+                    <button type="submit" id="submitBtn">
+                        <span class="btn-text">🤖 Analyze &amp; Submit</span>
+                    </button>
+                    <p class="error" id="formError"></p>
+                </form>
+            </section>
+
+            <!-- AI result panel -->
+            <section class="card result-card" id="resultCard">
+                <h2>🧠 AI Analysis</h2>
+                <div class="result-empty" id="resultEmpty">
+                    <div class="big-emoji">🧠</div>
+                    <p>Submit a complaint and the AI result will appear here —
+                       category, priority, suggested department and an actionable
+                       summary for the service team.</p>
+                </div>
+
+                <div class="result-content hidden" id="resultContent">
+                    <div class="result-id">Complaint <b id="rId"></b> registered ✅</div>
+
+                    <div class="badges">
+                        <div class="badge">
+                            <span class="badge-label">Category</span>
+                            <span class="badge-value" id="rCategory">—</span>
+                        </div>
+                        <div class="badge">
+                            <span class="badge-label">Priority</span>
+                            <span class="badge-value priority" id="rPriority">—</span>
+                        </div>
+                    </div>
+
+                    <div class="result-field hidden" id="rImageWrap">
+                        <span class="field-label">Attached Photo</span>
+                        <img id="rImage" class="result-image" alt="Complaint photo">
+                    </div>
+                    <div class="result-field">
+                        <span class="field-label">Assigned Department</span>
+                        <span id="rDept">—</span>
+                    </div>
+                    <div class="result-field">
+                        <span class="field-label">AI Summary (for service team)</span>
+                        <span id="rSummary">—</span>
+                    </div>
+                    <div class="result-field">
+                        <span class="field-label">AI Confidence</span>
+                        <div class="confbar"><div class="confbar-fill" id="rConfFill"></div></div>
+                        <span id="rConf" class="conf-text">—</span>
+                    </div>
+
+                    <button class="secondary" onclick="resetForm()">Report another problem</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section class="features container reveal">
+        <div class="feature">
+            <div class="feature-icon">⚡</div>
+            <h3>Instant AI triage</h3>
+            <p>Every complaint is classified and prioritized the moment it's submitted.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">🎯</div>
+            <h3>Smart routing</h3>
+            <p>No more guessing which department — the AI assigns it automatically.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">💬</div>
+            <h3>Ask the assistant</h3>
+            <p>A built-in AI assistant answers questions about any complaint or trend.</p>
+        </div>
+        <div class="feature">
+            <div class="feature-icon">📊</div>
+            <h3>Live insights</h3>
+            <p>A real-time dashboard shows what's most common, urgent and unresolved.</p>
+        </div>
+    </section>
+
+    <!-- ===================== HELPLINE ===================== -->
+    <section class="helpline container reveal">
+        <div class="helpline-card">
+            <div class="helpline-icon">📞</div>
+            <div class="helpline-text">
+                <span class="helpline-label">24/7 Civic Helpline</span>
+                <a href="tel:0800123456" class="helpline-number">0800-123-456</a>
+                <span class="helpline-sub">For urgent civic emergencies, call us anytime — we're here to help.</span>
+            </div>
+            <a href="tel:0800123456" class="helpline-btn">Call Now</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        AI Smart Civic Services • Batch-5 (OOP) Hackathon Project •
+        Python · Flask · scikit-learn · SQLite<br>
+        📞 Helpline: 0800-123-456 &nbsp;•&nbsp; ✉️ support@civicservices.example
+    </footer>
+
+    <!-- Auth modal (Sign Up / Log In) -->
+    <div id="authModal" class="modal-overlay hidden">
+        <div class="modal">
+            <button class="modal-close" id="authClose" aria-label="Close">&times;</button>
+            <div class="modal-brand"><span class="logo">🏙️</span> AI Smart Civic Services</div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Log In</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+                <button type="submit">Log In</button>
+                <p class="error" id="loginError"></p>
+            </form>
+
+            <form id="signupForm" class="auth-form hidden">
+                <label>Full name</label>
+                <input type="text" id="signupName" placeholder="Your name" autocomplete="name">
+                <label>Email</label>
+                <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email">
+                <label>Password</label>
+                <input type="password" id="signupPassword" placeholder="At least 6 characters" autocomplete="new-password">
+                <button type="submit">Create Account</button>
+                <p class="error" id="signupError"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Civic Assistant chat widget -->
+    <div id="chatFab" class="chat-fab" title="Ask the Civic Assistant">💬</div>
+    <div id="chatPanel" class="chat-panel hidden">
+        <div class="chat-header">
+            <span>🤖 Civic Assistant</span>
+            <span class="chat-close" id="chatClose">&times;</span>
+        </div>
+        <div class="chat-body" id="chatBody"></div>
+        <div class="chat-input">
+            <input type="text" id="chatText" placeholder="Ask about complaints…" autocomplete="off">
+            <button id="chatSend">➤</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='citizen.js') }}"></script>
+    <script src="{{ url_for('static', filename='auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='landing.js') }}"></script>
+    <script src="{{ url_for('static', filename='reveal.js') }}"></script>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>

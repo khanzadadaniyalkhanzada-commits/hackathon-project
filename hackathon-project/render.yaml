@@ -1,0 +1,14 @@
+# Render.com deployment blueprint.
+# Push this repo to GitHub, then on render.com: New + -> Blueprint -> pick the repo.
+services:
+  - type: web
+    name: ai-smart-civic-services
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt && python train_model.py"
+    startCommand: "gunicorn app:app --timeout 120"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.5"
+      - key: SECRET_KEY
+        generateValue: true   # Render generates a secure random session secret

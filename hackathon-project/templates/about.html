@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us · AI Smart Civic Services</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- animated background orbs -->
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+    </div>
+
+    <nav class="navbar">
+        <a href="/" class="brand" aria-label="Smart Civic Services — home">
+            <span class="logo-mark">
+                <svg width="38" height="38" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#7c5cff"/>
+                            <stop offset="1" stop-color="#4dd0e1"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#logoGrad)"/>
+                    <g fill="#ffffff">
+                        <rect x="9" y="20" width="6" height="11" rx="1.2"/>
+                        <rect x="16.5" y="14" width="6" height="17" rx="1.2"/>
+                        <rect x="24" y="23" width="6" height="8" rx="1.2"/>
+                    </g>
+                    <path d="M30 6 L31.5 9.3 L34.8 10.8 L31.5 12.3 L30 15.6 L28.5 12.3 L25.2 10.8 L28.5 9.3 Z" fill="#ffffff"/>
+                </svg>
+            </span>
+            <span class="logo-word">
+                <span class="logo-line1"><b class="grad">Smart</b> Civic</span>
+                <span class="logo-line2">SERVICES</span>
+            </span>
+        </a>
+        <div class="nav-links">
+            <a href="/">Report a Problem</a>
+            <a href="/admin">Admin Dashboard</a>
+            <a href="/about" class="active">About Us</a>
+        </div>
+    </nav>
+
+    <!-- ===================== HERO ===================== -->
+    <header class="about-hero">
+        <div class="hero-badge">🏙️ About the Project</div>
+        <h1 class="hero-title">
+            Turning citizen complaints<br>
+            <span class="grad">into action — with AI</span>
+        </h1>
+        <p class="hero-sub">
+            AI Smart Civic Services is an end-to-end platform that lets citizens report
+            local problems in plain language, and uses Artificial Intelligence to
+            understand, prioritize and route each complaint to the right department —
+            so cities can respond faster and smarter.
+        </p>
+    </header>
+
+    <main class="container">
+        <!-- ===================== MISSION ===================== -->
+        <section class="card about-block reveal">
+            <h2 class="about-h2">🎯 Our Mission</h2>
+            <p>
+                Every day, citizens face problems like broken streetlights, water leaks,
+                overflowing garbage and damaged roads. Reporting these issues is often
+                confusing, and service teams struggle to know which complaints are urgent
+                and which department should handle them.
+            </p>
+            <p>
+                Our mission is simple: <b>turn an unstructured citizen complaint into
+                structured, actionable information</b> — automatically. We connect people
+                with the services meant to help them, and give those services the clarity
+                they need to act quickly.
+            </p>
+        </section>
+
+        <!-- ===================== PROBLEM / SOLUTION ===================== -->
+        <section class="about-grid reveal">
+            <div class="card">
+                <h3 class="about-h3">⚠️ The Problem</h3>
+                <ul class="about-list">
+                    <li>Reporting is fragmented and hard for citizens.</li>
+                    <li>Complaints arrive as messy, unstructured text.</li>
+                    <li>Teams can't easily tell what is urgent.</li>
+                    <li>It's unclear which department is responsible.</li>
+                    <li>No clear way to track a complaint to resolution.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 class="about-h3">✅ Our Solution</h3>
+                <ul class="about-list">
+                    <li>One simple portal to report any local problem.</li>
+                    <li>AI reads the complaint and classifies its category.</li>
+                    <li>AI predicts priority — Critical, High, Medium or Low.</li>
+                    <li>Auto-routing to the correct service department.</li>
+                    <li>A live dashboard to manage and track everything.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===================== FEATURES ===================== -->
+        <h2 class="section-title" style="margin-top:10px">What the platform offers</h2>
+        <p class="section-sub">Everything needed to report, understand and resolve civic issues.</p>
+        <section class="features about-offers reveal" style="padding-top:0">
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Classification</h3>
+                <p>Machine-learning models predict the category and priority of every complaint.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💬</div>
+                <h3>AI Assistant</h3>
+                <p>A built-in chatbot answers natural-language questions about complaints and trends.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔐</div>
+                <h3>Secure Accounts</h3>
+                <p>Citizens sign up and log in; passwords are safely hashed, never stored as text.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📷</div>
+                <h3>Photo Reports</h3>
+                <p>Attach a photo of the problem so service teams can see the issue clearly.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📊</div>
+                <h3>Live Dashboard</h3>
+                <p>Real-time statistics, charts and filters help teams focus on what matters most.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🔔</div>
+                <h3>Activity Feed</h3>
+                <p>Notifications keep track of new complaints and every status update.</p>
+            </div>
+        </section>
+
+        <!-- ===================== TECHNOLOGY ===================== -->
+        <section class="card about-block reveal">
+            <h2 class="about-h2">🛠️ Built With</h2>
+            <p>
+                The platform is engineered with a clean, object-oriented architecture —
+                each responsibility lives in its own class (complaints, AI, database,
+                notifications, statistics, authentication) for a modular, maintainable
+                system.
+            </p>
+            <div class="tech-pills">
+                <span class="tech-pill">🐍 Python</span>
+                <span class="tech-pill">🌶️ Flask</span>
+                <span class="tech-pill">🧠 scikit-learn</span>
+                <span class="tech-pill">🗄️ SQLite</span>
+                <span class="tech-pill">🎨 HTML · CSS · JS</span>
+                <span class="tech-pill">🧩 Object-Oriented Design</span>
+            </div>
+        </section>
+
+        <!-- ===================== HOW THE AI WORKS ===================== -->
+        <section class="card about-block reveal">
+            <h2 class="about-h2">🧠 How the AI works</h2>
+            <p>
+                When a complaint is submitted, its text is sent to our AI service. Two
+                trained models — built with TF-IDF and Logistic Regression — read the
+                words and predict the <b>category</b> (Road, Water, Waste, Electricity,
+                Drainage, Safety or Other) and the <b>priority</b>. The system then writes
+                a short, actionable summary for the service team and assigns the right
+                department, all in under a second.
+            </p>
+            <p class="about-note">
+                The models are trained on a labeled civic dataset and report a confidence
+                score with every prediction, so uncertain cases can be reviewed — we never
+                claim perfect accuracy.
+            </p>
+        </section>
+
+        <!-- ===================== PROJECT INFO ===================== -->
+        <section class="card about-block reveal">
+            <h2 class="about-h2">🎓 About This Build</h2>
+            <p>
+                AI Smart Civic Services was built for the <b>SMIT Problem-Solving
+                Hackathon</b> (Artificial Intelligence &amp; Data Science). It demonstrates
+                how programming, AI, statistics, object-oriented design, interface design
+                and deployment can come together to solve a real civic problem —
+                <b>Batch 5, with a focus on Object-Oriented Programming.</b>
+            </p>
+        </section>
+
+        <!-- ===================== CTA ===================== -->
+        <section class="about-cta reveal">
+            <h2 class="about-h2">Ready to make your city better?</h2>
+            <p class="section-sub">Report a problem in seconds — the AI takes care of the rest.</p>
+            <a href="/" class="btn-primary">📝 Report a Problem</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        AI Smart Civic Services • Batch-5 (OOP) Hackathon Project •
+        Python · Flask · scikit-learn · SQLite
+    </footer>
+
+    <script src="{{ url_for('static', filename='reveal.js') }}"></script>
+</body>
+</html>
